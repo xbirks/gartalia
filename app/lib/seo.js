@@ -64,7 +64,89 @@ export const MUNICIPIOS = {
   turis: { nombre: 'Turís', tipo: 'City' },
   valencia: { nombre: 'Valencia', tipo: 'City' },
   vilamarxant: { nombre: 'Vilamarxant', tipo: 'City' },
+
+  // --- Ampliación del 28/11/2026 (decisión del usuario): las mismas tres páginas que el resto de pueblos. ---
+  // nuevo: se generan con las rutas [slug] (app/municipios/[slug], app/poda-tala/poda/[slug] y app/poda-tala/tala/[slug]).
+  // zona: qué texto y qué enlaces lleva el bloque de la zona de trabajo (lib/zonas.js).
+  // en: nombre en la página en inglés (/en/slug), solo en los pueblos con muchos residentes extranjeros.
+
+  // Costa Blanca: Marina Alta, Marina Baixa y Oliva
+  javea: { nombre: 'Jávea', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'Jávea' },
+  denia: { nombre: 'Dénia', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'Denia' },
+  calpe: { nombre: 'Calpe', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'Calpe' },
+  moraira: { nombre: 'Moraira', tipo: 'Place', zona: 'costa-blanca', nuevo: true, en: 'Moraira' },
+  benissa: { nombre: 'Benissa', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'Benissa' },
+  benitachell: { nombre: 'Benitachell', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'Benitachell' },
+  pedreguer: { nombre: 'Pedreguer', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'Pedreguer' },
+  'gata-de-gorgos': { nombre: 'Gata de Gorgos', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'Gata de Gorgos' },
+  jalon: { nombre: 'Jalón', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'Jalón' },
+  pego: { nombre: 'Pego', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'Pego' },
+  altea: { nombre: 'Altea', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'Altea' },
+  'alfaz-del-pi': { nombre: 'l’Alfàs del Pi', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'Alfaz del Pi' },
+  'la-nucia': { nombre: 'La Nucía', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'La Nucía' },
+  polop: { nombre: 'Polop', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'Polop' },
+  finestrat: { nombre: 'Finestrat', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'Finestrat' },
+  benidorm: { nombre: 'Benidorm', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'Benidorm' },
+  oliva: { nombre: 'Oliva', tipo: 'City', zona: 'costa-blanca', nuevo: true, en: 'Oliva' },
+
+  // La Font de la Figuera y alrededores: La Costera, la Vall d'Albaida, el Alto Vinalopó, Almansa y Caudete
+  'font-de-la-figuera': { nombre: 'La Font de la Figuera', tipo: 'City', zona: 'costera', nuevo: true },
+  moixent: { nombre: 'Moixent', tipo: 'City', zona: 'costera', nuevo: true },
+  xativa: { nombre: 'Xàtiva', tipo: 'City', zona: 'costera', nuevo: true },
+  ontinyent: { nombre: 'Ontinyent', tipo: 'City', zona: 'costera', nuevo: true },
+  bocairent: { nombre: 'Bocairent', tipo: 'City', zona: 'costera', nuevo: true },
+  villena: { nombre: 'Villena', tipo: 'City', zona: 'costera', nuevo: true },
+  biar: { nombre: 'Biar', tipo: 'City', zona: 'costera', nuevo: true },
+  'banyeres-de-mariola': { nombre: 'Banyeres de Mariola', tipo: 'City', zona: 'costera', nuevo: true },
+  almansa: { nombre: 'Almansa', tipo: 'City', zona: 'costera', nuevo: true },
+  caudete: { nombre: 'Caudete', tipo: 'City', zona: 'costera', nuevo: true },
+
+  // Valencia: huecos cerca de la zona de siempre
+  'san-antonio-de-benageber': { nombre: 'San Antonio de Benagéber', tipo: 'City', zona: 'valencia', nuevo: true },
+  serra: { nombre: 'Serra', tipo: 'City', zona: 'valencia', nuevo: true },
+  gilet: { nombre: 'Gilet', tipo: 'City', zona: 'valencia', nuevo: true },
+  estivella: { nombre: 'Estivella', tipo: 'City', zona: 'valencia', nuevo: true },
+  sagunto: { nombre: 'Sagunto', tipo: 'City', zona: 'valencia', nuevo: true },
+  canet: { nombre: 'Canet d’en Berenguer', tipo: 'City', zona: 'valencia', nuevo: true },
+  'el-puig': { nombre: 'El Puig', tipo: 'City', zona: 'valencia', nuevo: true },
+  godelleta: { nombre: 'Godelleta', tipo: 'City', zona: 'valencia', nuevo: true },
+  bunol: { nombre: 'Buñol', tipo: 'City', zona: 'valencia', nuevo: true },
+  'siete-aguas': { nombre: 'Siete Aguas', tipo: 'City', zona: 'valencia', nuevo: true },
+  pedralba: { nombre: 'Pedralba', tipo: 'City', zona: 'valencia', nuevo: true },
+  montroi: { nombre: 'Montroi', tipo: 'City', zona: 'valencia', nuevo: true },
+
+  // Provincia de Castellón
+  castellon: { nombre: 'Castellón', tipo: 'City', zona: 'castellon', nuevo: true },
+  benicassim: { nombre: 'Benicàssim', tipo: 'City', zona: 'castellon', nuevo: true, en: 'Benicàssim' },
+  oropesa: { nombre: 'Oropesa del Mar', tipo: 'City', zona: 'castellon', nuevo: true, en: 'Oropesa del Mar' },
+  borriol: { nombre: 'Borriol', tipo: 'City', zona: 'castellon', nuevo: true },
+  cabanes: { nombre: 'Cabanes', tipo: 'City', zona: 'castellon', nuevo: true },
+  vilafames: { nombre: 'Vilafamés', tipo: 'City', zona: 'castellon', nuevo: true },
+  'vila-real': { nombre: 'Vila-real', tipo: 'City', zona: 'castellon', nuevo: true },
+  burriana: { nombre: 'Burriana', tipo: 'City', zona: 'castellon', nuevo: true },
+  'vall-d-uixo': { nombre: 'La Vall d’Uixó', tipo: 'City', zona: 'castellon', nuevo: true },
+  onda: { nombre: 'Onda', tipo: 'City', zona: 'castellon', nuevo: true },
+  nules: { nombre: 'Nules', tipo: 'City', zona: 'castellon', nuevo: true },
+  segorbe: { nombre: 'Segorbe', tipo: 'City', zona: 'castellon', nuevo: true },
+  altura: { nombre: 'Altura', tipo: 'City', zona: 'castellon', nuevo: true },
+  navajas: { nombre: 'Navajas', tipo: 'City', zona: 'castellon', nuevo: true },
+  jerica: { nombre: 'Jérica', tipo: 'City', zona: 'castellon', nuevo: true },
+  viver: { nombre: 'Viver', tipo: 'City', zona: 'castellon', nuevo: true },
+  alcora: { nombre: 'L’Alcora', tipo: 'City', zona: 'castellon', nuevo: true },
+  vinaros: { nombre: 'Vinaròs', tipo: 'City', zona: 'castellon', nuevo: true, en: 'Vinaròs' },
+  benicarlo: { nombre: 'Benicarló', tipo: 'City', zona: 'castellon', nuevo: true },
+  peniscola: { nombre: 'Peñíscola', tipo: 'City', zona: 'castellon', nuevo: true, en: 'Peñíscola' },
+  alcossebre: { nombre: 'Alcossebre', tipo: 'Place', zona: 'castellon', nuevo: true, en: 'Alcossebre' },
 };
+
+// Pueblos de antes que también tienen página en inglés (muchas familias extranjeras).
+// Valencia no va aquí: su versión en inglés es la home en inglés (/en).
+const EN_ANTIGUOS = { canada: 'La Cañada', eliana: 'La Eliana', betera: 'Bétera', pucol: 'Puçol' };
+for (const [slug, en] of Object.entries(EN_ANTIGUOS)) MUNICIPIOS[slug].en = en;
+
+// Pueblos que se generan con las rutas [slug] y pueblos con página en inglés, en el orden de arriba.
+export const PUEBLOS_NUEVOS = Object.keys(MUNICIPIOS).filter((slug) => MUNICIPIOS[slug].nuevo);
+export const PUEBLOS_EN = Object.keys(MUNICIPIOS).filter((slug) => MUNICIPIOS[slug].en);
 
 function municipio(slug) {
   const datos = MUNICIPIOS[slug];
@@ -84,17 +166,19 @@ function conMarca(titulo) {
   return completo.length <= 62 ? completo : titulo;
 }
 
-export function metadataPagina({ title, description, path }) {
+// idiomas: versiones de la página en cada idioma (hreflang), p. ej. { 'es-ES': '/municipios/javea', en: '/en/javea' }.
+// locale: 'es_ES' en las páginas en español y 'en_GB' en las de inglés.
+export function metadataPagina({ title, description, path, idiomas, locale = 'es_ES' }) {
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: idiomas ? { canonical: path, languages: idiomas } : { canonical: path },
     openGraph: {
       title,
       description,
       url: path,
       siteName: MARCA,
-      locale: 'es_ES',
+      locale,
       type: 'website',
       images: [IMAGEN_SOCIAL],
     },
@@ -109,11 +193,19 @@ export function metadataPagina({ title, description, path }) {
 
 // --- Páginas fijas ---
 
+// Páginas que tienen versión en inglés: la home (su versión es /en) y los pueblos con «en» en MUNICIPIOS (/en/slug).
+export const IDIOMAS_HOME = { 'es-ES': '/', en: '/en', 'x-default': '/' };
+export function idiomasMunicipio(slug) {
+  if (!MUNICIPIOS[slug]?.en) return undefined;
+  return { 'es-ES': `/municipios/${slug}`, en: `/en/${slug}`, 'x-default': `/municipios/${slug}` };
+}
+
 export const metadataHome = metadataPagina({
   title: 'Gartalia | Poda y tala en altura en Valencia',
   description:
     'Poda y tala en altura de pinos, palmeras y árboles grandes junto a casas en Valencia. Con seguro de responsabilidad civil e informe técnico para el permiso.',
   path: '/',
+  idiomas: IDIOMAS_HOME,
 });
 
 export const metadataPodaTala = metadataPagina({
@@ -137,6 +229,7 @@ export function metadataMunicipio(slug) {
     title: conMarca(`Jardineros en ${nombre}: poda y tala en altura`),
     description: conCierre(`Jardineros en ${nombre} especializados en poda y tala en altura de pinos, palmeras y árboles grandes. También desbrozamos parcelas.`),
     path: `/municipios/${slug}`,
+    idiomas: idiomasMunicipio(slug),
   });
 }
 
