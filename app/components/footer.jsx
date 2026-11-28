@@ -10,6 +10,9 @@ import ImgButton from '../buttons/imgbutton';
 import StandardButton from '../buttons/standardButton';
 import FooterForm from '../contactFormFooter';
 import SeoAnchor from './footer/seoAnchor';
+import { MUNICIPIOS, PUEBLOS_EN } from '../lib/seo';
+import { esRutaInglesa, otraVersion } from '../lib/idioma';
+import { TELEFONO_EN } from '../lib/whatsapp-en';
 //IMG
 import HeaderLogoFooter from '../assets/icon/gartalia_header_logo-footer.svg';
 import IconServicios from '../assets/img/icon_servicios-dark.svg'
@@ -18,61 +21,95 @@ import IconMantenimiento from '../assets/img/icon_mantenimiento-dark.svg'
 
 
 
+// Textos del pie en inglés (en las páginas /en…). En español, los de siempre, escritos abajo.
+const EN = {
+    servicios: ['/en#servicios', 'Tree work'],
+    parcelas: ['/en#parcelas', 'Land clearing'],
+    preguntas: ['/en#preguntas', 'FAQ'],
+    formulario: {
+        telefono: 'Your phone number',
+        enviar: 'Send',
+        legal: <>By pressing ‘Send’ you accept our <Link href="/legal/privacidad">privacy policy</Link> (in Spanish).</>,
+        exito: 'Great! We have received your message.',
+        error: `Oh no! Something went wrong. Call us on ${TELEFONO_EN}.`,
+        faltanCifras: 'Please check the phone number: some digits are missing.',
+    },
+};
+
 function Footer(){
 
-    // «Presupuesto» baja al formulario de la página; en las que no lo tienen (privacidad, 404) lleva al de la home
     const ruta = usePathname();
+    const ingles = esRutaInglesa(ruta);
+    // Enlace discreto a la misma página en el otro idioma, solo si la tiene (lib/idioma.js)
+    const otra = otraVersion(ruta);
+    const inicio = ingles ? '/en' : '/';
+
+    // «Presupuesto» baja al formulario de la página; en las que no lo tienen (privacidad, 404) lleva al de la home
     const [presupuesto, setPresupuesto] = useState(ruta?.startsWith('/legal') ? '/#presupuesto' : '#presupuesto');
     useEffect(() => {
-        setPresupuesto(document.getElementById('presupuesto') ? '#presupuesto' : '/#presupuesto');
-    }, [ruta]);
+        setPresupuesto(document.getElementById('presupuesto') ? '#presupuesto' : `${inicio}#presupuesto`);
+    }, [ruta, inicio]);
 
     return(
-        <div className="footer__master">
+        <div className="footer__master" lang={ingles ? 'en' : undefined}>
             <div className="footer__resume">
                 <div className="footer__logo">
                     <Image src={HeaderLogoFooter} alt="Gartalia" width={217} height={50} loading='lazy'></Image>
                 </div>
                 <div className="header__nav">
                 <ImgButton
-                    link="/#servicios"
-                    title="Poda y tala"
+                    link={ingles ? EN.servicios[0] : '/#servicios'}
+                    title={ingles ? EN.servicios[1] : 'Poda y tala'}
+                    alt={ingles ? `${EN.servicios[1]} icon` : undefined}
                     style="imgButton__white imgb1"
                     icon={IconServicios}
                 ></ImgButton>
 
                 <ImgButton
-                    link="/#parcelas"
-                    title="Parcelas"
+                    link={ingles ? EN.parcelas[0] : '/#parcelas'}
+                    title={ingles ? EN.parcelas[1] : 'Parcelas'}
+                    alt={ingles ? `${EN.parcelas[1]} icon` : undefined}
                     style="imgButton__white imgb2"
                     icon={IconMantenimiento}
                 ></ImgButton>
 
                 <ImgButton
-                    link="/#preguntas"
-                    title="Preguntas"
+                    link={ingles ? EN.preguntas[0] : '/#preguntas'}
+                    title={ingles ? EN.preguntas[1] : 'Preguntas'}
+                    alt={ingles ? `${EN.preguntas[1]} icon` : undefined}
                     style="imgButton__white imgb3"
                     icon={IconInstalaciones}
                 ></ImgButton>
                 </div>
             </div>
             <div className="footer__contacto">
-                <h4 className="footer__contacto-title">¿Un árbol que te preocupa? <span>Te ayudamos</span></h4>
+                {ingles
+                    ? <h4 className="footer__contacto-title">Worried about a tree? <span>We can help</span></h4>
+                    : <h4 className="footer__contacto-title">¿Un árbol que te preocupa? <span>Te ayudamos</span></h4>}
                 <StandardButton
                 link="tel:+34657170847"
-                title="Llamar"
+                title={ingles ? 'Call' : 'Llamar'}
                 style="standardButton">
                 </StandardButton>
 
                 <StandardButton
                 link={presupuesto}
-                title="Presupuesto"
+                title={ingles ? 'Get a quote' : 'Presupuesto'}
                 style="emptyStandardButton">
                 </StandardButton>
 
-                <FooterForm></FooterForm>
+                <FooterForm textos={ingles ? EN.formulario : undefined}></FooterForm>
             </div>
 
+            {ingles ? (
+            <div className="footer__seo-anchor">
+            {/* En inglés, solo las páginas en inglés: la home (Valencia) y los pueblos con «en» en lib/seo.js */}
+            <SeoAnchor link="/en" texto="Tree surgeon in Valencia"></SeoAnchor>
+            {PUEBLOS_EN.map((slug) => (
+                <SeoAnchor key={slug} link={`/en/${slug}`} texto={`Tree surgeon in ${MUNICIPIOS[slug].en}`}></SeoAnchor>
+            ))}
+            </div>
+            ) : (
             <div className="footer__seo-anchor">
             <SeoAnchor link="/municipios/eliana" pueblo="La Eliana"></SeoAnchor>
             <SeoAnchor link="/municipios/cullera" pueblo="Cullera"></SeoAnchor>
@@ -105,23 +142,49 @@ function Footer(){
             <SeoAnchor link="/municipios/mislata" pueblo="Mislata"></SeoAnchor>
             <SeoAnchor link="/municipios/albal" pueblo="Albal"></SeoAnchor>
             <SeoAnchor link="/municipios/sedavi" pueblo="Sedaví"></SeoAnchor>
+            {/* Zonas nuevas del 28/11/2026: Costa Blanca, La Font de la Figuera y alrededores, Castellón y Sagunto */}
+            <SeoAnchor link="/municipios/javea" pueblo="Jávea"></SeoAnchor>
+            <SeoAnchor link="/municipios/denia" pueblo="Dénia"></SeoAnchor>
+            <SeoAnchor link="/municipios/calpe" pueblo="Calpe"></SeoAnchor>
+            <SeoAnchor link="/municipios/moraira" pueblo="Moraira"></SeoAnchor>
+            <SeoAnchor link="/municipios/altea" pueblo="Altea"></SeoAnchor>
+            <SeoAnchor link="/municipios/benidorm" pueblo="Benidorm"></SeoAnchor>
+            <SeoAnchor link="/municipios/font-de-la-figuera" pueblo="La Font de la Figuera"></SeoAnchor>
+            <SeoAnchor link="/municipios/xativa" pueblo="Xàtiva"></SeoAnchor>
+            <SeoAnchor link="/municipios/ontinyent" pueblo="Ontinyent"></SeoAnchor>
+            <SeoAnchor link="/municipios/castellon" pueblo="Castellón"></SeoAnchor>
+            <SeoAnchor link="/municipios/benicassim" pueblo="Benicàssim"></SeoAnchor>
+            <SeoAnchor link="/municipios/oropesa" pueblo="Oropesa del Mar"></SeoAnchor>
+            <SeoAnchor link="/municipios/segorbe" pueblo="Segorbe"></SeoAnchor>
+            <SeoAnchor link="/municipios/sagunto" pueblo="Sagunto"></SeoAnchor>
+            <SeoAnchor link="/ayuntamientos" texto="Ayuntamientos y empresas"></SeoAnchor>
 
             </div>
+            )}
 
             <div className="footer__politicas">
                 {/* Aviso legal y política de cookies: pendientes de los datos fiscales; antes enlazaban a la home */}
                 <StandardButton
                 link="/legal/privacidad"
-                title="Política de privacidad"
+                title={ingles ? 'Privacy policy (in Spanish)' : 'Política de privacidad'}
                 style="emptyStandardButton">
                 </StandardButton>
+
+                {/* La misma página en el otro idioma, con el mismo estilo discreto */}
+                {otra && (
+                <StandardButton
+                link={otra}
+                title={ingles ? 'Versión en español' : 'English version'}
+                style="emptyStandardButton">
+                </StandardButton>
+                )}
 
             </div>
 
 
             {/* Crédito discreto a ermo (Andrés Ortega), autor de la web */}
             <div style={{ backgroundColor: 'transparent', textAlign: 'center', padding: '5px 0', marginTop: '50px' }}>
-            <p style={{ color: '#90A495', fontFamily: 'neue-haas-unica, Arial, Helvetica, sans-serif', fontSize: '11px' }}>Diseño web: <a style={{ color: '#90A495' }} href="https://www.ermo.es/hacer-web-jardinero" title="Diseño web para jardineros" target="_blank" rel="noopener">ermo</a></p></div>
+            <p style={{ color: '#90A495', fontFamily: 'neue-haas-unica, Arial, Helvetica, sans-serif', fontSize: '11px' }}>{ingles ? 'Web design: ' : 'Diseño web: '}<a style={{ color: '#90A495' }} href="https://www.ermo.es/hacer-web-jardinero" title={ingles ? 'Web design for gardeners' : 'Diseño web para jardineros'} target="_blank" rel="noopener">ermo</a></p></div>
 
     </div>
 

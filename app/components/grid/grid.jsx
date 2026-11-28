@@ -10,7 +10,8 @@ import { useDeLaFurgoneta } from '../contacto/origen';
 
 
 // servicio: lo que dice el WhatsApp de quien viene de la furgoneta; si no se pasa, el nombre de la tarjeta.
-function Grid({service, description, img, alt, top, link, mensaje, servicio}){
+// textoPresupuesto y textoDestacado: las páginas en inglés pasan los suyos.
+function Grid({service, description, img, alt, top, link, mensaje, servicio, textoPresupuesto = 'Pedir presupuesto', textoDestacado = 'MÁS SOLICITADO'}){
 
     const furgoneta = useDeLaFurgoneta();
     const whatsapp = furgoneta
@@ -22,7 +23,7 @@ function Grid({service, description, img, alt, top, link, mensaje, servicio}){
         <div className="grid__master">
             <div className="grid__img">
                 <Image src={img} alt={alt || service.trim()}  width={733} height={490} loading="lazy"></Image>
-                {top === 'block' && <div className="top-solicitado"><p>MÁS SOLICITADO</p></div>}
+                {top === 'block' && <div className="top-solicitado"><p>{textoDestacado}</p></div>}
             </div>
 
             <div className="grid__info">
@@ -38,7 +39,7 @@ function Grid({service, description, img, alt, top, link, mensaje, servicio}){
 
                 <StandardButton
                 link="#presupuesto"
-                title="Pedir presupuesto"
+                title={textoPresupuesto}
                 style="emptyStandardButton">
                 </StandardButton>
             </div>

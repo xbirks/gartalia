@@ -3,10 +3,11 @@
 import Link from 'next/link';
 import '../../style.scss';
 
-function SeoAnchor({pueblo, link}){
+// texto: para enlaces que no son «Poda y tala en …» (p. ej. «Ayuntamientos y empresas» o los de las páginas en inglés).
+function SeoAnchor({pueblo, link, texto}){
     
     return(<div>
-        <Link href={link}>Poda y tala en {pueblo}</Link>
+        <Link href={link}>{texto ?? <>Poda y tala en {pueblo}</>}</Link>
     </div>)
 };
 
