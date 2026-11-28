@@ -7,8 +7,11 @@ import './location.scss';
 import StandardButton from '../../../buttons/standardButton.jsx';
 import { enlaceWhatsApp, mensajeFurgoneta } from '../../../lib/whatsapp';
 import { useDeLaFurgoneta } from '../../../components/contacto/origen';
+import { ZONAS, PUEBLOS_NUEVOS_VALENCIA, nombreDe } from '../../../lib/zonas';
 
-function Location({ municipio }){
+// zona: la del pueblo (lib/zonas.js). Sin zona, o con «valencia», sale el texto de siempre.
+function Location({ municipio, zona }){
+    const otraZona = ZONAS[zona];
 
     // municipio llega como "en Bétera" (o "en Valencia" en /poda-tala)
     const en = municipio ? ` ${municipio}` : '';
@@ -18,9 +21,12 @@ function Location({ municipio }){
         <div className="location__master">
             <h3 className="location__title">¿Qué árbol necesitas podar o talar?</h3>
             <p className="location__description">
-            Podamos y talamos los árboles que más se ven en los jardines y parcelas de Valencia: <strong>pinos, palmeras, olivos, algarrobos, cipreses, chopos, eucaliptos, moreras y ficus</strong>, entre otros. Cada uno se trabaja de una manera: no es lo mismo limpiar una palmera de 12 metros que bajar un pino inclinado sobre una casa.
+            Podamos y talamos los árboles que más se ven en los jardines y parcelas de {otraZona ? otraZona.region : 'Valencia'}: <strong>pinos, palmeras, olivos, algarrobos, cipreses, chopos, eucaliptos, moreras y ficus</strong>, entre otros. Cada uno se trabaja de una manera: no es lo mismo limpiar una palmera de 12 metros que bajar un pino inclinado sobre una casa.
             <br /><br />
-            Trabajamos en Valencia y alrededores, sobre todo en el Camp de Túria y l’Horta: <strong>Llíria, Bétera, Paterna, La Pobla de Vallbona, Riba-roja, Godella, La Eliana, Náquera</strong> y sus urbanizaciones. Mándanos fotos por WhatsApp y te decimos qué necesita tu árbol y cuánto cuesta.</p>
+            {otraZona
+                ? <>{otraZona.trabajamos}: <strong>{otraZona.lista}</strong>{otraZona.cierre} </>
+                : <>Trabajamos en Valencia y alrededores, sobre todo en el Camp de Túria y l’Horta: <strong>Llíria, Bétera, Paterna, La Pobla de Vallbona, Riba-roja, Godella, La Eliana, Náquera</strong> y sus urbanizaciones. </>}
+            Mándanos fotos por WhatsApp y te decimos qué necesita tu árbol y cuánto cuesta.</p>
 
             <div className="location__buttons">
                 <StandardButton
@@ -36,6 +42,14 @@ function Location({ municipio }){
                 </StandardButton>
             </div>
 
+            {otraZona ? (
+            <div className="location__seo-link">
+                <Link href="/">Poda y tala en Valencia</Link>
+                {otraZona.pueblos.map((slug) => (
+                    <Link key={slug} href={`/municipios/${slug}`}>Poda y tala en {nombreDe(slug)}</Link>
+                ))}
+            </div>
+            ) : (
             <div className="location__seo-link">
                 <Link href="/">Poda y tala en Valencia</Link>
                 <Link href="/municipios/manises">Poda y tala en Manises</Link>
@@ -60,7 +74,11 @@ function Location({ municipio }){
                 <Link href="/municipios/campoolivar">Poda y tala en Campolivar</Link>
                 <Link href="/municipios/santabarbara">Poda y tala en Santa Bárbara</Link>
                 <Link href="/municipios/calicanto">Poda y tala en Calicanto</Link>
+                {PUEBLOS_NUEVOS_VALENCIA.map((slug) => (
+                    <Link key={slug} href={`/municipios/${slug}`}>Poda y tala en {nombreDe(slug)}</Link>
+                ))}
             </div>
+            )}
 
 
         </div>

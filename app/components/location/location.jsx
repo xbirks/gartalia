@@ -7,22 +7,34 @@ import './location.scss';
 import StandardButton from '../../buttons/standardButton.jsx';
 import { enlaceWhatsApp, mensajeFurgoneta } from '../../lib/whatsapp';
 import { useDeLaFurgoneta } from '../contacto/origen';
+import { ZONAS, PUEBLOS_NUEVOS_VALENCIA, nombreDe } from '../../lib/zonas';
 
-function Location({ municipio }){
+// zona: la del pueblo (lib/zonas.js). Sin zona, o con «valencia», sale el texto de siempre.
+function Location({ municipio, zona }){
 
     // municipio llega como "en Paterna" en las páginas de pueblo; en la home no llega
     const en = municipio ? ` ${municipio}` : '';
     const furgoneta = useDeLaFurgoneta();
+    const otraZona = ZONAS[zona];
 
     return(
         <div className="location__master">
             <h3 className="location__title">¿Dónde necesitas que vayamos?</h3>
+            {otraZona ? (
+            <p className="location__description">
+                {otraZona.trabajamos}: <strong>{otraZona.lista}</strong>{otraZona.cierre}
+                <br></br><br></br>
+                {otraZona.parrafo}
+                <br></br><br></br>
+                Mándanos unas fotos por WhatsApp o rellena el formulario. Vamos a verlo y te damos el precio antes de empezar, sin compromiso.</p>
+            ) : (
             <p className="location__description">
                 Trabajamos en Valencia y en los pueblos y urbanizaciones de alrededor, sobre todo en el Camp de Túria y l’Horta: <strong>Llíria, Bétera, Paterna, La Pobla de Vallbona, Riba-roja, Benaguasil, Godella, La Eliana, Náquera, Olocau, Marines y Casinos</strong>, y urbanizaciones como Mas Camarena, Torre en Conill, Santa Bárbara o La Cañada.
                 <br></br><br></br>
                 Son zonas de chalets con pinos y palmeras que en veinte o treinta años han crecido mucho más de lo previsto, muchas veces pegados a la casa, a la piscina o a la valla del vecino. Es justo el trabajo que mejor hacemos.
                 <br></br><br></br>
                 Mándanos unas fotos por WhatsApp o rellena el formulario. Vamos a verlo y te damos el precio antes de empezar, sin compromiso.</p>
+            )}
 
             <div className="location__buttons">
                 <StandardButton
@@ -38,6 +50,14 @@ function Location({ municipio }){
                 </StandardButton>
             </div>
 
+            {otraZona ? (
+            <div className="location__seo-link">
+                <Link href="/">Poda y tala en Valencia</Link>
+                {otraZona.pueblos.map((slug) => (
+                    <Link key={slug} href={`/municipios/${slug}`}>Poda y tala en {nombreDe(slug)}</Link>
+                ))}
+            </div>
+            ) : (
             <div className="location__seo-link">
                 <Link href="/">Poda y tala en Valencia</Link>
                 <Link href="/municipios/manises">Poda y tala en Manises</Link>
@@ -62,7 +82,11 @@ function Location({ municipio }){
                 <Link href="/municipios/campoolivar">Poda y tala en Campolivar</Link>
                 <Link href="/municipios/santabarbara">Poda y tala en Santa Bárbara</Link>
                 <Link href="/municipios/calicanto">Poda y tala en Calicanto</Link>
+                {PUEBLOS_NUEVOS_VALENCIA.map((slug) => (
+                    <Link key={slug} href={`/municipios/${slug}`}>Poda y tala en {nombreDe(slug)}</Link>
+                ))}
             </div>
+            )}
 
 
         </div>
