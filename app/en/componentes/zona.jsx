@@ -28,6 +28,16 @@ const ZONAS = {
     parrafo:
       'It is a mountainous province, with villas and country houses surrounded by pine forest, where a large pine next to the house is a worry because of the wind and the risk of fire. That’s exactly the kind of work we do best.',
   },
+  // Home en inglés: las tres zonas con páginas en inglés
+  todas: {
+    trabajamos: (
+      <>
+        We work in Valencia and the surrounding towns, such as <strong>La Cañada, La Eliana, Bétera and Puçol</strong>; on the Costa Blanca, in <strong>Jávea, Denia, Moraira, Calpe, Altea, Benidorm</strong> and nearby towns; and in the province of Castellón, in <strong>Benicàssim, Oropesa del Mar, Peñíscola, Alcossebre</strong> and more.
+      </>
+    ),
+    parrafo:
+      'These are areas of villas with pines and palms that have grown far bigger than anyone expected, often right next to the house, the pool or the neighbour’s fence. That’s exactly the kind of work we do best.',
+  },
   valencia: {
     trabajamos: (
       <>

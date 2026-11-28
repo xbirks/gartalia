@@ -28,7 +28,7 @@ export default function HomeIngles() {
         <Empresas />
         <Nosotros />
         <Presupuesto />
-        <Zona zona="valencia" />
+        <Zona zona="todas" />
       </div>
       <div className="other">
         <div className="masterOther">

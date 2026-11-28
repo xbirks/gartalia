@@ -52,7 +52,6 @@ function servicioEn({ nombre, area, path }) {
     '@type': 'Service',
     name: nombre,
     serviceType: 'Tree pruning and felling',
-    inLanguage: 'en-GB',
     provider: { '@id': ID_EMPRESA },
     areaServed: area,
     url: `${SITE_URL}${path}`,
