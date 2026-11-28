@@ -45,6 +45,7 @@ function Other({municipio}){
             description="Podamos y talamos el arbolado de zonas comunes, hoteles y clubes, con presupuesto por escrito y el trabajo organizado para molestar lo mínimo a vecinos y clientes."
             img={comunidades}
             top="none"
+            link="/ayuntamientos"
             ></Grid>
 
             </div>

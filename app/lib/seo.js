@@ -215,6 +215,13 @@ export const metadataPodaTala = metadataPagina({
   path: '/poda-tala',
 });
 
+export const metadataAyuntamientos = metadataPagina({
+  title: 'Poda y tala para ayuntamientos y empresas | Gartalia',
+  description:
+    'Poda y tala en altura de arbolado urbano, palmeras y parques para ayuntamientos, empresas y urbanizaciones. Contratos menores y licitaciones.',
+  path: '/ayuntamientos',
+});
+
 export const metadataPrivacidad = metadataPagina({
   title: 'Política de privacidad | Gartalia',
   description: 'Cómo trata Gartalia los datos que nos envías al pedir presupuesto o dejarnos tu teléfono.',
@@ -354,6 +361,24 @@ export function jsonLdPodaTala() {
         path: '/poda-tala',
       }),
       migas(['Inicio', '/'], ['Poda y tala', '/poda-tala']),
+    ],
+  };
+}
+
+export function jsonLdAyuntamientos() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        ...servicio({
+          nombre: 'Poda y tala en altura para ayuntamientos y empresas',
+          tipo: 'Poda y tala de arbolado urbano',
+          area: { '@type': 'AdministrativeArea', name: 'Comunitat Valenciana' },
+          path: '/ayuntamientos',
+        }),
+        audience: { '@type': 'BusinessAudience', name: 'Ayuntamientos, empresas, urbanizaciones y comunidades de propietarios' },
+      },
+      migas(['Inicio', '/'], ['Ayuntamientos y empresas', '/ayuntamientos']),
     ],
   };
 }
