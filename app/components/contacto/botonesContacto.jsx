@@ -35,32 +35,34 @@ export function IconoTelefono() {
 // Dos botones grandes: WhatsApp y llamar. variante: 'claro' (sobre fondo oscuro) o 'normal'.
 // mensaje: el texto de WhatsApp ya escrito; las páginas de poda y tala pasan el suyo.
 // servicio: lo que se pone en el mensaje de quien viene de la furgoneta («…en los servicios de poda en altura»).
-export default function BotonesContacto({ ubicacion, variante = 'normal', mensaje = MENSAJE_GENERAL, servicio = SERVICIO_GENERAL }) {
+// textoWhatsApp y textoLlamar: los textos de los botones (las páginas en inglés pasan los suyos).
+export default function BotonesContacto({ ubicacion, variante = 'normal', mensaje = MENSAJE_GENERAL, servicio = SERVICIO_GENERAL, textoWhatsApp = 'Escríbenos por WhatsApp', textoLlamar = 'Llamar al 657 170 847' }) {
   const furgoneta = useDeLaFurgoneta();
   return (
     <div className={`contacto__botones contacto__botones--${variante}`}>
       <a className="contacto__boton contacto__boton--whatsapp" href={enlaceWhatsApp(furgoneta ? mensajeFurgoneta(servicio) : mensaje)} onClick={() => marcar('web_whatsapp', ubicacion)}>
         <IconoWhatsApp />
-        <span>Escríbenos por WhatsApp</span>
+        <span>{textoWhatsApp}</span>
       </a>
       <a className="contacto__boton contacto__boton--llamar" href={`tel:${TELEFONO}`} onClick={() => marcar('web_llamada', ubicacion)}>
         <IconoTelefono />
-        <span>Llamar al 657 170 847</span>
+        <span>{textoLlamar}</span>
       </a>
     </div>
   );
 }
 
 // Barra fija abajo en el móvil, para tener siempre a mano llamar o escribir.
-export function BarraContacto() {
+// Las páginas en inglés pasan su mensaje de WhatsApp, el texto de «Llamar» y la etiqueta para lectores de pantalla.
+export function BarraContacto({ mensaje = MENSAJE_GENERAL, textoLlamar = 'Llamar', etiqueta = 'Contacto rápido' }) {
   const furgoneta = useDeLaFurgoneta();
   return (
-    <div className="contacto__barra" role="region" aria-label="Contacto rápido">
+    <div className="contacto__barra" role="region" aria-label={etiqueta}>
       <a className="contacto__barra-boton contacto__barra-boton--llamar" href={`tel:${TELEFONO}`} onClick={() => marcar('web_llamada', 'barra-fija')}>
         <IconoTelefono />
-        <span>Llamar</span>
+        <span>{textoLlamar}</span>
       </a>
-      <a className="contacto__barra-boton contacto__barra-boton--whatsapp" href={enlaceWhatsApp(furgoneta ? mensajeFurgoneta() : MENSAJE_GENERAL)} onClick={() => marcar('web_whatsapp', 'barra-fija')}>
+      <a className="contacto__barra-boton contacto__barra-boton--whatsapp" href={enlaceWhatsApp(furgoneta ? mensajeFurgoneta() : mensaje)} onClick={() => marcar('web_whatsapp', 'barra-fija')}>
         <IconoWhatsApp />
         <span>WhatsApp</span>
       </a>

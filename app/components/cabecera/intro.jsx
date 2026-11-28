@@ -21,13 +21,14 @@ function Check() {
 // Portada: promesa, entradilla, botones de contacto y los tres motivos para confiar.
 // El formulario va más abajo, después de «Quién está detrás» (components/presupuesto).
 // Las páginas de poda y tala usan esta misma portada con su titular, su entradilla, sus ✓ y su mensaje de WhatsApp.
-function Intro({ municipio, titulo, entradilla = ENTRADILLA, garantias = GARANTIAS, mensaje, servicio }) {
+// Las páginas en inglés pasan además su barra de cifras (banner) y los textos de los botones.
+function Intro({ municipio, titulo, entradilla = ENTRADILLA, garantias = GARANTIAS, mensaje, servicio, banner, textoWhatsApp, textoLlamar }) {
   return (
     <div className="intro__master">
       <h1>{titulo ?? <><span className="intro__h1-high">Poda y tala en altura</span> en {municipio}, sin riesgos para tu casa</>}</h1>
       <p className="intro__entradilla">{entradilla}</p>
 
-      <BotonesContacto ubicacion="portada" mensaje={mensaje} servicio={servicio} />
+      <BotonesContacto ubicacion="portada" mensaje={mensaje} servicio={servicio} textoWhatsApp={textoWhatsApp} textoLlamar={textoLlamar} />
 
       <ul className="intro__garantias">
         {garantias.map((garantia) => (
@@ -36,7 +37,7 @@ function Intro({ municipio, titulo, entradilla = ENTRADILLA, garantias = GARANTI
       </ul>
 
       <div style={{ marginTop: '6vh' }}></div>
-      <HeroBanner />
+      {banner ?? <HeroBanner />}
     </div>
   );
 }

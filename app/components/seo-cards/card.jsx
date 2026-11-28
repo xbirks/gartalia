@@ -8,7 +8,8 @@ import { WHATSAPP_WEB, enlaceWhatsApp, mensajeFurgoneta, enMinuscula } from '../
 import { useDeLaFurgoneta } from '../contacto/origen';
 
 // servicio: lo que dice el WhatsApp de quien viene de la furgoneta (si no se pasa, «poda y tala en altura»).
-function Card({title, info, img, alt, mensaje, servicio}){
+// textoPresupuesto: las páginas en inglés pasan el suyo.
+function Card({title, info, img, alt, mensaje, servicio, textoPresupuesto = 'Pedir presupuesto'}){
 
     const furgoneta = useDeLaFurgoneta();
     const whatsapp = furgoneta
@@ -22,7 +23,7 @@ function Card({title, info, img, alt, mensaje, servicio}){
                 <p className="card__info">{info}</p>
                 <StandardButton
                 link="#presupuesto"
-                title="Pedir presupuesto"
+                title={textoPresupuesto}
                 style="standardButton">
                 </StandardButton>
 

@@ -1,7 +1,18 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 
-function FooterForm() {
+// Textos del formulario del pie. Las páginas en inglés pasan los suyos en «textos» (lo que no pasen sale en español).
+const TEXTOS = {
+    telefono: 'Tu teléfono',
+    enviar: 'Enviar',
+    legal: <>Al pulsar «Enviar» aceptas nuestra <Link href="/legal/privacidad">política de privacidad</Link>.</>,
+    exito: '¡Qué bien! Hemos recibido tu mensaje.',
+    error: '¡Oh no! Algo ha fallado. Llámanos al 657 170 847.',
+    faltanCifras: 'Revisa el teléfono: faltan cifras.',
+};
+
+function FooterForm({ textos }) {
+    const t = { ...TEXTOS, ...textos };
     const [tel, setTel] = useState('');
     const [status, setStatus] = useState(''); // Añadido para manejar los estados de éxito o error
 
@@ -35,18 +46,18 @@ function FooterForm() {
                 type="tel"
                 value={tel}
                 onChange={(e) => setTel(e.target.value)}
-                placeholder="Tu teléfono"
+                placeholder={t.telefono}
                 required
                 inputMode="tel"
                 autoComplete="tel"
             />
             <button type="submit" className="form__send-button">
-                <p>Enviar</p>
+                <p>{t.enviar}</p>
             </button>
-            <p className="footer__legal">Al pulsar «Enviar» aceptas nuestra <Link href="/legal/privacidad">política de privacidad</Link>.</p>
-            {status === 'success' && <p className="success-message">¡Qué bien! Hemos recibido tu mensaje.</p>}
-            {status === 'error' && <p className="error-message">¡Oh no! Algo ha fallado. Llámanos al 657 170 847.</p>}
-            {status === 'telefono' && <p className="error-message">Revisa el teléfono: faltan cifras.</p>}
+            <p className="footer__legal">{t.legal}</p>
+            {status === 'success' && <p className="success-message">{t.exito}</p>}
+            {status === 'error' && <p className="error-message">{t.error}</p>}
+            {status === 'telefono' && <p className="error-message">{t.faltanCifras}</p>}
         </form>
     );
 }
