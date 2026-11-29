@@ -73,16 +73,35 @@ export function datosDePagina(ruta) {
   };
 }
 
-// Manda un evento a Analytics. Nunca se mandan datos de la persona (nombre, teléfono ni lo que escribe).
-export function medir(evento, datos = {}) {
+// Contador propio (desde el 29/11/2026): el panel de Gartalia cuenta cada contacto de todas las visitas, sin cookies
+// y sin datos de la persona (servidor/web/clics.js del panel). Se manda con sendBeacon, que no retrasa el WhatsApp
+// ni la llamada. Solo desde la web publicada: en local y en vistas previas no se cuenta nada.
+const CONTADOR = 'https://panel.gartalia.com/entrada/clic';
+
+function contarEnElPanel(evento, datos) {
   try {
-    if (typeof window.gtag !== 'function') return;
-    const limpio = {};
+    const h = window.location.hostname;
+    if (h !== 'www.gartalia.com' && h !== 'gartalia.com') return;
+    const cuerpo = JSON.stringify({ evento, ...datos });
+    if (navigator.sendBeacon && navigator.sendBeacon(CONTADOR, new Blob([cuerpo], { type: 'text/plain' }))) return;
+    window.fetch(CONTADOR, { method: 'POST', body: cuerpo, keepalive: true, mode: 'no-cors', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+  } catch (e) {
+    // La web funciona igual aunque falle el contador.
+  }
+}
+
+// Manda un evento al contador propio y a Analytics. Nunca se mandan datos de la persona (nombre, teléfono ni lo que escribe).
+export function medir(evento, datos = {}) {
+  const limpio = {};
+  try {
     for (const [k, v] of Object.entries(datos)) {
       if (v === undefined || v === null || v === '') continue;
       limpio[k] = typeof v === 'string' ? v.slice(0, 100) : v;
     }
-    window.gtag('event', evento, limpio);
+  } catch (e) { /* nada */ }
+  contarEnElPanel(evento, limpio);
+  try {
+    if (typeof window.gtag === 'function') window.gtag('event', evento, limpio);
   } catch (e) {
     // La web funciona igual aunque falle la medición.
   }

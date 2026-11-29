@@ -24,7 +24,8 @@ export default function PoliticaCookies() {
       Las pone Google Analytics, un servicio de Google Ireland Limited.</p>
 
       <h2>3. Para qué las usamos</h2>
-      <p className="p_pol">Para saber cuántas personas visitan la web, cómo llegan (por ejemplo, desde Google o desde el código QR de nuestra furgoneta) y desde qué páginas nos escriben por WhatsApp, nos llaman o nos envían el formulario. No las usamos para publicidad ni para saber quién eres. Nunca enviamos a Google tu nombre, tu teléfono ni lo que escribes en los formularios.</p>
+      <p className="p_pol">Para saber cuántas personas visitan la web, cómo llegan (por ejemplo, desde Google o desde el código QR de nuestra furgoneta) y desde qué páginas nos escriben por WhatsApp, nos llaman o nos envían el formulario. No las usamos para publicidad ni para saber quién eres. Nunca enviamos a Google tu nombre, tu teléfono ni lo que escribes en los formularios.<br></br><br></br>
+      Además, en nuestro propio servidor contamos cada clic en WhatsApp o en llamar y cada formulario enviado, para saber desde qué páginas nos contactan. Este recuento no usa cookies, no guarda nada en tu navegador y no guarda ningún dato que te identifique: solo la página, el botón y el pueblo.</p>
 
       <h2>4. Si no las aceptas</h2>
       <p className="p_pol">No se guarda ninguna cookie de análisis. Usamos el modo de consentimiento de Google: la web solo envía a Google avisos sin cookies, que no te identifican, y que Google usa para estimar el número de visitas.</p>
