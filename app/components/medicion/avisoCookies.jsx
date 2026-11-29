@@ -6,19 +6,19 @@ import { leerEleccionCookies, elegirCookies } from '../../lib/medicion';
 import { esRutaInglesa } from '../../lib/idioma';
 import './avisoCookies.scss';
 
-// Aviso de cookies: sale hasta que la visita elige. «Aceptar» y «Rechazar» van igual de visibles, como pide la AEPD.
+// Aviso de cookies: sale hasta que la visita elige. Texto corto que nombra a Google Analytics (elegido por el usuario el 29/11/2026). «Aceptar» y «Rechazar» van igual de visibles, como pide la AEPD.
 // Se puede volver a abrir desde la política de cookies («Cambiar mi elección»).
 const TEXTOS = {
   es: {
     etiqueta: 'Aviso de cookies',
-    texto: 'Usamos cookies de Google Analytics para saber cuántas personas visitan la web y desde qué páginas nos contactan. Solo se activan si las aceptas.',
+    texto: 'Usamos cookies de análisis de Google Analytics. Puedes aceptarlas o rechazarlas.',
     enlace: 'Más información',
     rechazar: 'Rechazar',
     aceptar: 'Aceptar',
   },
   en: {
     etiqueta: 'Cookie notice',
-    texto: 'We use Google Analytics cookies to count visits and see which pages people contact us from. They are only used if you accept.',
+    texto: 'We use Google Analytics cookies. You can accept or reject them.',
     enlace: 'More information (in Spanish)',
     rechazar: 'Reject',
     aceptar: 'Accept',
