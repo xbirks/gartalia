@@ -2,6 +2,9 @@ import "./style.scss";
 import Header from './components/header.jsx';
 import Footer from "./components/footer.jsx";
 import JsonLd from './components/seo/jsonLd';
+import Medicion from './components/medicion/medicion';
+import AvisoCookies from './components/medicion/avisoCookies';
+import { ID_ANALYTICS, CLAVE_COOKIES } from './lib/medicion';
 import { SITE_URL, MARCA, IMAGEN_SOCIAL, jsonLdEmpresa } from './lib/seo';
 
 
@@ -38,14 +41,13 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://p.typekit.net" crossOrigin="" />
         <link rel="stylesheet" href="https://use.typekit.net/usg7enf.css"></link>
 
-        {/* Google Tag Manager Script */}
-          <script
+        {/* Google Analytics propio (G-BSPSQEJH29, cuenta del usuario, desde el 29/11/2026). Sustituye al Tag Manager de Andrés.
+            Modo de consentimiento: hasta que la visita pulsa «Aceptar» en el aviso de cookies no se guarda ninguna cookie,
+            y Google solo recibe avisos sin cookies. La elección se guarda en este navegador (components/medicion/avisoCookies).
+            En local y en vistas previas no se carga el script de Google, para no mezclar datos de prueba. */}
+        <script
           dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-WGNGCX77');`,
+            __html: `(function(){var ID='${ID_ANALYTICS}';window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;var e=null;try{e=localStorage.getItem('${CLAVE_COOKIES}');}catch(x){}gtag('consent','default',{analytics_storage:e==='si'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});gtag('set','ads_data_redaction',true);gtag('js',new Date());gtag('config',ID);var h=location.hostname;if(h==='www.gartalia.com'||h==='gartalia.com'){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);}})();`,
           }}
         />
 
@@ -53,16 +55,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
 
-        {/* Google Tag Manager (noscript) */}
-                <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-WGNGCX77"
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          ></iframe>
-        </noscript>
-        {/* End Google Tag Manager (noscript) */}
+
 
 
 
@@ -72,6 +65,8 @@ export default function RootLayout({ children }) {
           {children}
         <Footer />
         </div>
+        <Medicion />
+        <AvisoCookies />
       </body>
     </html>
   );

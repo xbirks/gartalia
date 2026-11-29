@@ -1,0 +1,72 @@
+@import '../../styles/variables.scss';
+
+// Aviso de cookies: tarjeta verde oscuro abajo, con los dos botones iguales.
+// En el móvil se queda encima de la barra fija de Llamar y WhatsApp, para no taparla.
+.cookies__aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(760px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background-color: $botella;
+  color: $blanco-verde;
+  box-shadow: 0 8px 30px rgba(13, 64, 59, 0.28);
+  font-family: $neue;
+
+  @include media700px {
+    flex-direction: column;
+    align-items: stretch;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    padding: 14px 16px;
+  }
+}
+
+.cookies__texto {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: $blanco-verde;
+
+  a {
+    color: $esmeralda;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+}
+
+.cookies__botones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  flex: none;
+}
+
+.cookies__boton {
+  min-height: 42px;
+  min-width: 112px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 60px;
+  background-color: $menta;
+  color: $botella;
+  font-family: $neue;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color $transition-short;
+
+  &:hover {
+    background-color: $blanco-verde;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $esmeralda;
+    outline-offset: 2px;
+  }
+}

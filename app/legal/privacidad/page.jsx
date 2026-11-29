@@ -67,7 +67,7 @@ export default function Privacidad(){
       <p className="p_pol">Implementamos medidas técnicas y organizativas adecuadas para proteger sus datos personales contra pérdida, uso indebido, acceso no autorizado, divulgación y alteración.</p>
 
       <h2>9. Cookies y Tecnologías Similares</h2>
-      <p className="p_pol">Nuestro sitio web no utiliza cookies para recopilar información personal. Sin embargo, utilizamos Google Search Console para analizar y mejorar el rendimiento del sitio, lo cual no implica la recopilación de datos personales identificables de los usuarios.</p>
+      <p className="p_pol">Usamos cookies de análisis de Google Analytics solo si las aceptas en el aviso de cookies. Sirven para contar las visitas y saber desde qué páginas nos contactan, y nunca reciben tu nombre, tu teléfono ni lo que escribes en los formularios. Puedes ver cuáles son y cambiar tu elección en nuestra <Link href="/legal/cookies">política de cookies</Link>. También usamos Google Search Console, que no guarda cookies en tu navegador.</p>
 
       <h2>10. Cambios en la Política de Privacidad</h2>
       <p className="p_pol">Nos reservamos el derecho de modificar esta Política de Privacidad en cualquier momento. Cualquier cambio será publicado en esta página con fecha de actualización.</p>

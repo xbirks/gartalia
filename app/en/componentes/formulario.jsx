@@ -8,6 +8,7 @@ import '../../components/cabecera/intro.scss';
 import IconPresupuesto from '../../assets/img/icon_presupuesto.svg';
 import Compressor from 'compressorjs';
 import { TELEFONO_EN } from '../../lib/whatsapp-en';
+import { medir, datosDePagina } from '../../lib/medicion';
 
 // Formulario «¿Prefieres que te llamemos?» en inglés: el mismo de las páginas en español (app/contactForm.jsx
 // y components/presupuesto), con los textos traducidos. Va al mismo sitio (/api/sentEmail) con los mismos campos.
@@ -69,6 +70,7 @@ function Formulario() {
 
       if (response.ok) {
         setStatus('success');
+        medir('formulario_enviado', { ...datosDePagina(window.location.pathname), formulario: 'presupuesto' });
         setFormData({ name: '', tel: '', email: '', service: '', location: '', images: [] });
         setSelectedFiles([]);
         setAcceptedPolicy(false);

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import "./style.scss";
 import IconPresupuesto from "./assets/img/icon_presupuesto.svg";
 import Compressor from 'compressorjs';
+import { medir, datosDePagina } from './lib/medicion';
 
 // Sin titulo ni texto sale la cabecera de siempre («Pide presupuesto»); la home y los pueblos le ponen la suya (components/presupuesto).
 function ContactForm({ titulo, texto }) {
@@ -73,6 +74,7 @@ function ContactForm({ titulo, texto }) {
 
       if (response.ok) {
         setStatus('success');
+        medir('formulario_enviado', { ...datosDePagina(window.location.pathname), formulario: 'presupuesto' });
         setFormData({ name: '', tel: '', email: '', service: '', location: '', images: [] }); // Resetear formulario incluyendo email
         setSelectedFiles([]);
         setAcceptedPolicy(false);

@@ -2,19 +2,13 @@
 
 import { TELEFONO } from '../../lib/seo';
 import { MENSAJE_GENERAL, SERVICIO_GENERAL, enlaceWhatsApp, mensajeFurgoneta } from '../../lib/whatsapp';
-import { deLaFurgoneta, useDeLaFurgoneta } from './origen';
+import { useDeLaFurgoneta } from './origen';
 import './botonesContacto.scss';
 
 // Botones de contacto de la web. Si la visita viene del QR de la furgoneta, el WhatsApp lo dice (origen.js).
 
-export function marcar(evento, ubicacion) {
-  try {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: evento, ubicacion, pagina: window.location.pathname, origen: deLaFurgoneta() ? 'furgoneta' : 'web' });
-  } catch (e) {
-    // Sin Tag Manager el enlace funciona igual.
-  }
-}
+// Los clics de estos botones los cuenta components/medicion/medicion.jsx, como los de cualquier otro botón de WhatsApp o
+// de llamar de la web. data-ubicacion le dice de qué botón se trata (portada, «Quién está detrás», 404, barra del móvil).
 
 export function IconoWhatsApp() {
   return (
@@ -40,11 +34,11 @@ export default function BotonesContacto({ ubicacion, variante = 'normal', mensaj
   const furgoneta = useDeLaFurgoneta();
   return (
     <div className={`contacto__botones contacto__botones--${variante}`}>
-      <a className="contacto__boton contacto__boton--whatsapp" href={enlaceWhatsApp(furgoneta ? mensajeFurgoneta(servicio) : mensaje)} onClick={() => marcar('web_whatsapp', ubicacion)}>
+      <a className="contacto__boton contacto__boton--whatsapp" href={enlaceWhatsApp(furgoneta ? mensajeFurgoneta(servicio) : mensaje)} data-ubicacion={ubicacion}>
         <IconoWhatsApp />
         <span>{textoWhatsApp}</span>
       </a>
-      <a className="contacto__boton contacto__boton--llamar" href={`tel:${TELEFONO}`} onClick={() => marcar('web_llamada', ubicacion)}>
+      <a className="contacto__boton contacto__boton--llamar" href={`tel:${TELEFONO}`} data-ubicacion={ubicacion}>
         <IconoTelefono />
         <span>{textoLlamar}</span>
       </a>
@@ -58,11 +52,11 @@ export function BarraContacto({ mensaje = MENSAJE_GENERAL, textoLlamar = 'Llamar
   const furgoneta = useDeLaFurgoneta();
   return (
     <div className="contacto__barra" role="region" aria-label={etiqueta}>
-      <a className="contacto__barra-boton contacto__barra-boton--llamar" href={`tel:${TELEFONO}`} onClick={() => marcar('web_llamada', 'barra-fija')}>
+      <a className="contacto__barra-boton contacto__barra-boton--llamar" href={`tel:${TELEFONO}`} data-ubicacion="barra-movil">
         <IconoTelefono />
         <span>{textoLlamar}</span>
       </a>
-      <a className="contacto__barra-boton contacto__barra-boton--whatsapp" href={enlaceWhatsApp(furgoneta ? mensajeFurgoneta() : mensaje)} onClick={() => marcar('web_whatsapp', 'barra-fija')}>
+      <a className="contacto__barra-boton contacto__barra-boton--whatsapp" href={enlaceWhatsApp(furgoneta ? mensajeFurgoneta() : mensaje)} data-ubicacion="barra-movil">
         <IconoWhatsApp />
         <span>WhatsApp</span>
       </a>

@@ -163,10 +163,17 @@ function Footer(){
             )}
 
             <div className="footer__politicas">
-                {/* Aviso legal y política de cookies: pendientes de los datos fiscales; antes enlazaban a la home */}
+                {/* Aviso legal: pendiente de los datos fiscales */}
                 <StandardButton
                 link="/legal/privacidad"
                 title={ingles ? 'Privacy policy (in Spanish)' : 'Política de privacidad'}
+                style="emptyStandardButton">
+                </StandardButton>
+
+                {/* Política de cookies (29/11/2026), desde que la web usa Google Analytics propio con aviso de cookies */}
+                <StandardButton
+                link="/legal/cookies"
+                title={ingles ? 'Cookie policy (in Spanish)' : 'Política de cookies'}
                 style="emptyStandardButton">
                 </StandardButton>
 

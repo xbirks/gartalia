@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { medir, datosDePagina } from './lib/medicion';
 
 // Textos del formulario del pie. Las páginas en inglés pasan los suyos en «textos» (lo que no pasen sale en español).
 const TEXTOS = {
@@ -35,6 +36,7 @@ function FooterForm({ textos }) {
 
         if (response.ok) {
             setStatus('success');
+        medir('telefono_enviado', { ...datosDePagina(window.location.pathname), formulario: 'telefono-pie' });
         } else {
             setStatus('error');
         }

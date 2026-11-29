@@ -222,6 +222,12 @@ export const metadataAyuntamientos = metadataPagina({
   path: '/ayuntamientos',
 });
 
+export const metadataCookies = metadataPagina({
+  title: 'Política de cookies | Gartalia',
+  description: 'Qué cookies usa gartalia.com, para qué sirven y cómo cambiar tu elección.',
+  path: '/legal/cookies',
+});
+
 export const metadataPrivacidad = metadataPagina({
   title: 'Política de privacidad | Gartalia',
   description: 'Cómo trata Gartalia los datos que nos envías al pedir presupuesto o dejarnos tu teléfono.',
