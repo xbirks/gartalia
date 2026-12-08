@@ -66,7 +66,7 @@ function FaqMaster(){
 
             <FaqItem
             titulo="¿Cuánto cuesta la poda en altura?"
-            explicacion="Una poda en altura sencilla suele empezar en unos 150-200 euros. A partir de ahí depende de la altura, del acceso, de lo cerca que esté de la casa y de los restos que haya que retirar. Te damos el precio exacto antes de empezar." 
+            explicacion="No hay un precio fijo, porque cada árbol es distinto. Depende de lo peligroso que esté, de su altura, de dónde esté (encima del tejado, junto a cables o en un patio cerrado), de lo fácil que sea llegar y de los restos que haya que retirar. Carlos va a verlo y te da el precio en ese momento, antes de empezar, gratis y sin compromiso." 
             ></FaqItem>
 
         </div>

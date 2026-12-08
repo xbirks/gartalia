@@ -56,7 +56,7 @@ function FaqMaster(){
 
             <FaqItem
             titulo="¿Cuánto cuesta talar un árbol?"
-            explicacion="Una tala en altura suele empezar en unos 200 euros. A partir de ahí depende de la altura, de si hay que desmontar el árbol por partes, del acceso y de los restos que haya que retirar. Te damos el precio exacto antes de empezar." 
+            explicacion="No hay un precio fijo, porque cada tala es distinta. Depende de lo peligroso que esté el árbol, de su altura, de si hay que desmontarlo por partes porque está pegado a la casa o a los cables, y de lo fácil que sea llegar. Carlos va a verlo y te da el precio en ese momento, antes de empezar, gratis y sin compromiso." 
             ></FaqItem>
 
         </div>

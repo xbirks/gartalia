@@ -29,7 +29,7 @@ export function Preguntas() {
 
       <FaqItem
         titulo="How much does it cost to fell a pine or prune a palm tree?"
-        explicacion="It depends mainly on the height, how close it is to the house or to cables, whether it has to be taken down in sections and how much waste has to be removed. That’s why we don’t give prices blind: you send us a few photos or we come and see it, and we give you the price before we start, with no obligation."
+        explicacion="There is no fixed price, because every tree is different. It depends on how dangerous it is, how tall it is, where it stands (right next to the house, over cables or in an enclosed patio) and how easy it is to reach. Carlos comes to see it, explains how we will do the job and gives you the price there and then, free and with no obligation. A few photos on WhatsApp are often enough for a first idea."
       ></FaqItem>
 
       <FaqItem

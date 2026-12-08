@@ -82,9 +82,34 @@ export const RESENAS = [
     texto:
       'Excelentes profesionales, rápidos y formales. Vinieron enseguida a dar presupuesto y en 24 h estaban haciendo el trabajo. Han quitado más de 20 nidos de procesionaria, talado y troceado unas ramas que estaban a más de 15 metros de altura. Tienen seguro de R.C. para cualquier eventualidad que pudiera surgir. […]',
   },
+  {
+    // Publicada en octubre de 2026 (no estaba en la descarga del 06/10). Texto sacado de Google Maps el 08/12/2026
+    // y comprobado letra a letra (datos/resenas_nuevas_2026-12-08.json del proyecto).
+    id: 'Ci9DQUlRQUNvZENodHljRjlvT2tkd01rTkdhVEpVZDFKR1ZYSk1hUzEwZVUwMllrRRAB',
+    nombre: 'Cristina',
+    lugar: 'Gilet',
+    mes: 'octubre de 2026',
+    servicio: 'Poda, tala y desbroce',
+    texto:
+      '[…] Vinieron 2 veces a Gilet para estudiar cómo abordar el trabajo que otras empresas rechazaban por el esfuerzo a realizar, y para explicármelo bien y resolver mis dudas, y lo que otros proponían en 8 días y con reparos, lo hicieron en 2 mañanas! Mis vecinos, impresionados no podían creer el trabajo realizado en pocas horas y perfecto […]',
+  },
 ];
 
 // Devuelve las reseñas en el orden de los nombres pedidos (los nombres no se repiten en la lista).
 export function resenasDe(...nombres) {
   return nombres.map((n) => RESENAS.find((r) => r.nombre === n)).filter(Boolean);
+}
+
+// Reseñas de clientes de cada pueblo (clave: el slug de MUNICIPIOS). Solo las que dicen el pueblo
+// en el propio texto o que Carlos Humberto confirma; nunca se adivina.
+export const RESENAS_POR_PUEBLO = {
+  canada: ['Raquel'],
+  gilet: ['Cristina'],
+};
+
+// Las reseñas de una página: primero las del pueblo y después las de siempre, sin repetir, hasta 6.
+export function resenasPagina(base, pueblo) {
+  const propias = resenasDe(...(RESENAS_POR_PUEBLO[pueblo] || []));
+  const resto = base.filter((r) => !propias.some((p) => p.id === r.id));
+  return [...propias, ...resto].slice(0, base.length);
 }

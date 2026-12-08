@@ -26,7 +26,7 @@ function FaqMaster(){
 
             <FaqItem
             titulo="¿Cuánto cuesta talar un pino o podar una palmera?"
-            explicacion="Depende sobre todo de la altura, de lo cerca que esté de la casa o de los cables, de si hay que bajarlo por partes y de cuántos restos hay que retirar. Por eso no damos precios a ciegas: nos mandas unas fotos o vamos a verlo, y te damos el precio antes de empezar, sin compromiso."
+            explicacion="No hay un precio fijo, porque cada árbol es distinto. Depende de lo peligroso que esté, de su altura, de dónde esté (pegado a la casa, encima de cables o en un patio cerrado) y de lo fácil que sea llegar hasta él. Carlos va a verlo, te explica cómo lo haremos y te da el precio en ese momento, gratis y sin compromiso. Con unas fotos por WhatsApp muchas veces ya podemos orientarte."
             ></FaqItem>
 
             <FaqItem

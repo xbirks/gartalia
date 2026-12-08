@@ -22,7 +22,7 @@ const Valencia = () => {
     <div className="gartalia">
       <div className="master">
         <Intro municipio={municipio} />
-        <Resenas />
+        <Resenas pueblo="valencia" />
         <GridMaster municipio={enmunicipio} />
         <Empresas />
         <Nosotros />

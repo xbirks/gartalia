@@ -172,7 +172,7 @@
                 }
             }
             .faq__item-content.expanded {
-                max-height: 200px;
+                max-height: 900px; // antes 200px: en móviles de 320 px cortaba las respuestas largas
                 transition: max-height 0.5s ease-in;
 
             }

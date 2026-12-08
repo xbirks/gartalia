@@ -9,18 +9,20 @@ import Review from './review.jsx';
 import Carlos from '../../assets/img/carlos-correa.jpg';
 import Equipo from '../../assets/img/equipo-gartalia.jpg';
 import { FICHA_GOOGLE } from '../../lib/seo';
-import { TOTAL_OPINIONES, resenasDe } from '../../lib/resenas';
+import { TOTAL_OPINIONES, resenasDe, resenasPagina } from '../../lib/resenas';
 
 // Reseñas de trabajos en altura, con citas literales (los cortes van marcados con […]).
 const RESENAS_HOME = resenasDe('Alejandro', 'Raquel', 'David', 'Beatriz', 'Alberto', 'Rosa');
 
-export function Resenas(){
+// pueblo: slug de MUNICIPIOS. Si hay reseñas de ese pueblo (RESENAS_POR_PUEBLO), van las primeras.
+export function Resenas({ pueblo } = {}){
+    const resenas = resenasPagina(RESENAS_HOME, pueblo);
     return(
         <div className="nosotros__master" id="opiniones">
             <h2 className="review__title">Lo que dicen nuestros clientes</h2>
 
             <div className="review__list">
-                {RESENAS_HOME.map((r) => <Review key={r.id} resena={r} />)}
+                {resenas.map((r) => <Review key={r.id} resena={r} />)}
             </div>
 
             <div className="review__buttons">

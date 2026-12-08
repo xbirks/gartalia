@@ -38,7 +38,7 @@ export default function PaginaMunicipio({ params }) {
       <div className="gartalia">
         <div className="master">
           <Intro municipio={municipio} />
-          <Resenas />
+          <Resenas pueblo={slug} />
           <GridMaster municipio={enmunicipio} />
           <Empresas />
           <Nosotros />

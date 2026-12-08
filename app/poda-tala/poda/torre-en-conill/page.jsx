@@ -22,7 +22,7 @@ const Sedavi = () => {
     <div className="gartalia">
       <div className="master">
         <Intro municipio={municipio} />
-        <Resenas />
+        <Resenas pueblo="torre-en-conill" />
         <GridMaster municipio={enmunicipio} />
         <Empresas />
         <Nosotros />
